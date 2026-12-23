@@ -27,7 +27,7 @@ namespace Fortran::runtime {
 struct RaggedArrayHeader {
   RuntimeUInt64 flags;
   void *bufferPointer;
-  RuntimeInt64 *extentPointer;
+  std::int64_t *extentPointer;
 };
 
 extern "C" {
@@ -50,7 +50,7 @@ extern "C" {
 // of non-negative extents. elementSize is the size of a data element in the
 // rectangular space defined by the extentVector.
 void *RTDECL(RaggedArrayAllocate)(void *header, bool isHeader,
-    RuntimeInt64 rank, RuntimeInt64 elementSize, RuntimeInt64 *extentVector);
+    RuntimeInt64 rank, RuntimeInt64 elementSize, std::int64_t *extentVector);
 
 // Runtime helper for deallocation of ragged array buffers. The root header of
 // the ragged array structure is passed to deallocate the entire ragged array.

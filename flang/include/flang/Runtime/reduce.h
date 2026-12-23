@@ -91,19 +91,19 @@ void RTDECL(ReduceInteger4DimValue)(Descriptor &result, const Descriptor &array,
 RuntimeInt64 RTDECL(ReduceInteger8Ref)(const Descriptor &,
     ReferenceReductionOperation<RuntimeInt64>, const char *source, int line,
     int dim = 0, const Descriptor *mask = nullptr,
-    const RuntimeInt64 *identity = nullptr, bool ordered = true);
+    const std::int64_t *identity = nullptr, bool ordered = true);
 RuntimeInt64 RTDECL(ReduceInteger8Value)(const Descriptor &,
     ValueReductionOperation<RuntimeInt64>, const char *source, int line,
     int dim = 0, const Descriptor *mask = nullptr,
-    const RuntimeInt64 *identity = nullptr, bool ordered = true);
+    const std::int64_t *identity = nullptr, bool ordered = true);
 void RTDECL(ReduceInteger8DimRef)(Descriptor &result, const Descriptor &array,
     ReferenceReductionOperation<RuntimeInt64>, const char *source, int line,
     int dim, const Descriptor *mask = nullptr,
-    const RuntimeInt64 *identity = nullptr, bool ordered = true);
+    const std::int64_t *identity = nullptr, bool ordered = true);
 void RTDECL(ReduceInteger8DimValue)(Descriptor &result, const Descriptor &array,
     ValueReductionOperation<RuntimeInt64>, const char *source, int line,
     int dim, const Descriptor *mask = nullptr,
-    const RuntimeInt64 *identity = nullptr, bool ordered = true);
+    const std::int64_t *identity = nullptr, bool ordered = true);
 #ifdef __SIZEOF_INT128__
 common::int128_t RTDECL(ReduceInteger16Ref)(const Descriptor &,
     ReferenceReductionOperation<common::int128_t>, const char *source, int line,
@@ -174,19 +174,19 @@ void RTDECL(ReduceUnsigned4DimValue)(Descriptor &result,
 RuntimeUInt64 RTDECL(ReduceUnsigned8Ref)(const Descriptor &,
     ReferenceReductionOperation<RuntimeUInt64>, const char *source, int line,
     int dim = 0, const Descriptor *mask = nullptr,
-    const RuntimeUInt64 *identity = nullptr, bool ordered = true);
+    const std::uint64_t *identity = nullptr, bool ordered = true);
 RuntimeUInt64 RTDECL(ReduceUnsigned8Value)(const Descriptor &,
     ValueReductionOperation<RuntimeUInt64>, const char *source, int line,
     int dim = 0, const Descriptor *mask = nullptr,
-    const RuntimeUInt64 *identity = nullptr, bool ordered = true);
+    const std::uint64_t *identity = nullptr, bool ordered = true);
 void RTDECL(ReduceUnsigned8DimRef)(Descriptor &result, const Descriptor &array,
     ReferenceReductionOperation<RuntimeUInt64>, const char *source, int line,
     int dim, const Descriptor *mask = nullptr,
-    const RuntimeUInt64 *identity = nullptr, bool ordered = true);
+    const std::uint64_t *identity = nullptr, bool ordered = true);
 void RTDECL(ReduceUnsigned8DimValue)(Descriptor &result,
     const Descriptor &array, ValueReductionOperation<RuntimeUInt64>,
     const char *source, int line, int dim, const Descriptor *mask = nullptr,
-    const RuntimeUInt64 *identity = nullptr, bool ordered = true);
+    const std::uint64_t *identity = nullptr, bool ordered = true);
 #ifdef __SIZEOF_INT128__
 common::uint128_t RTDECL(ReduceUnsigned16Ref)(const Descriptor &,
     ReferenceReductionOperation<common::uint128_t>, const char *source,
@@ -512,19 +512,19 @@ void RTDECL(ReduceLogical4DimValue)(Descriptor &result, const Descriptor &array,
 bool RTDECL(ReduceLogical8Ref)(const Descriptor &,
     ReferenceReductionOperation<RuntimeInt64>, const char *source, int line,
     int dim = 0, const Descriptor *mask = nullptr,
-    const RuntimeInt64 *identity = nullptr, bool ordered = true);
+    const std::int64_t *identity = nullptr, bool ordered = true);
 bool RTDECL(ReduceLogical8Value)(const Descriptor &,
     ValueReductionOperation<RuntimeInt64>, const char *source, int line,
     int dim = 0, const Descriptor *mask = nullptr,
-    const RuntimeInt64 *identity = nullptr, bool ordered = true);
+    const std::int64_t *identity = nullptr, bool ordered = true);
 void RTDECL(ReduceLogical8DimRef)(Descriptor &result, const Descriptor &array,
     ReferenceReductionOperation<RuntimeInt64>, const char *source, int line,
     int dim, const Descriptor *mask = nullptr,
-    const RuntimeInt64 *identity = nullptr, bool ordered = true);
+    const std::int64_t *identity = nullptr, bool ordered = true);
 void RTDECL(ReduceLogical8DimValue)(Descriptor &result, const Descriptor &array,
     ValueReductionOperation<RuntimeInt64>, const char *source, int line,
     int dim, const Descriptor *mask = nullptr,
-    const RuntimeInt64 *identity = nullptr, bool ordered = true);
+    const std::int64_t *identity = nullptr, bool ordered = true);
 
 void RTDECL(ReduceChar1)(char *result, const Descriptor &array,
     ReductionCharOperation<char>, const char *source, int line, int dim = 0,
