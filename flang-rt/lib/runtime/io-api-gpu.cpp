@@ -68,7 +68,7 @@ bool IODEF(OutputInteger32)(Cookie cookie, std::int32_t n) {
       client, cookie, n);
 }
 
-bool IODEF(OutputInteger64)(Cookie cookie, std::int64_t n) {
+bool IODEF(OutputInteger64)(Cookie cookie, RuntimeInt64 n) {
   return rpc::dispatch<OutputInteger64_Opcode, IONAME(OutputInteger64)>(
       client, cookie, n);
 }

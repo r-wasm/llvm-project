@@ -610,7 +610,7 @@ bool IODEF(SetPad)(Cookie cookie, const char *keyword, std::size_t length) {
   return !handler.InError();
 }
 
-bool IODEF(SetPos)(Cookie cookie, std::int64_t pos) {
+bool IODEF(SetPos)(Cookie cookie, RuntimeInt64 pos) {
   IoStatementState &io{*cookie};
   IoErrorHandler &handler{io.GetIoErrorHandler()};
   if (auto *unit{io.GetExternalFileUnit()}) {
@@ -621,7 +621,7 @@ bool IODEF(SetPos)(Cookie cookie, std::int64_t pos) {
   return false;
 }
 
-bool IODEF(SetRec)(Cookie cookie, std::int64_t rec) {
+bool IODEF(SetRec)(Cookie cookie, RuntimeInt64 rec) {
   IoStatementState &io{*cookie};
   IoErrorHandler &handler{io.GetIoErrorHandler()};
   if (auto *unit{io.GetExternalFileUnit()}) {
@@ -1115,7 +1115,7 @@ bool IODEF(InputDescriptor)(Cookie cookie, const Descriptor &descriptor) {
   return descr::DescriptorIO<Direction::Input>(*cookie, descriptor);
 }
 
-bool IODEF(InputInteger)(Cookie cookie, std::int64_t &n, int kind) {
+bool IODEF(InputInteger)(Cookie cookie, RuntimeInt64 &n, int kind) {
   IoStatementState &io{*cookie};
   if (io.BeginReadingRecord()) {
     if (auto edit{io.GetNextDataEdit()}) {
@@ -1292,7 +1292,7 @@ bool IODEF(InquirePendingId)(Cookie cookie, AsynchronousId id, bool &result) {
 }
 
 bool IODEF(InquireInteger64)(
-    Cookie cookie, InquiryKeywordHash inquiry, std::int64_t &result, int kind) {
+    Cookie cookie, InquiryKeywordHash inquiry, RuntimeInt64 &result, int kind) {
   IoStatementState &io{*cookie};
   std::int64_t n{0}; // safe "undefined" value
   if (io.Inquire(inquiry, n)) {
@@ -1342,7 +1342,7 @@ static RT_API_ATTRS enum Iostat CheckUnitNumberInRangeImpl(INT unit,
   return IostatOk;
 }
 
-enum Iostat IODEF(CheckUnitNumberInRange64)(std::int64_t unit, bool handleError,
+enum Iostat IODEF(CheckUnitNumberInRange64)(RuntimeInt64 unit, bool handleError,
     char *ioMsg, std::size_t ioMsgLength, const char *sourceFile,
     int sourceLine) {
   return CheckUnitNumberInRangeImpl(

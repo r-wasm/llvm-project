@@ -31,16 +31,22 @@ using Cookie = IoStatementState *;
 using ExternalUnit = int;
 using AsynchronousId = int;
 
+// The compiler models runtime signatures using host C++ types. On a 64-bit
+// host, std::int64_t may alias long, which the wasm32 ABI model treats as
+// 32-bit. These aliases keep fixed-width runtime arguments target-independent.
+using RuntimeInt64 = long long;
+using RuntimeUInt64 = unsigned long long;
+
 static constexpr ExternalUnit DefaultOutputUnit{FORTRAN_DEFAULT_OUTPUT_UNIT};
 static constexpr ExternalUnit DefaultInputUnit{FORTRAN_DEFAULT_INPUT_UNIT};
 
 // INQUIRE specifiers are encoded as simple base-26 packings of
 // the spellings of their keywords.
-using InquiryKeywordHash = std::uint64_t;
+using InquiryKeywordHash = RuntimeUInt64;
 constexpr InquiryKeywordHash HashInquiryKeyword(const char *p) {
   InquiryKeywordHash hash{1};
   while (char ch{*p++}) {
-    std::uint64_t letter{0};
+    RuntimeUInt64 letter{0};
     if (ch >= 'a' && ch <= 'z') {
       letter = ch - 'a';
     } else {
@@ -136,7 +142,7 @@ Cookie IODECL(BeginInternalFormattedInput)(const char *internal,
 // If handleError is false, and the unit number is out of range, the program
 // will be terminated. Otherwise, if unit is out of range, a nonzero Iostat
 // code is returned and ioMsg is set if it is not a nullptr.
-enum Iostat IODECL(CheckUnitNumberInRange64)(std::int64_t unit,
+enum Iostat IODECL(CheckUnitNumberInRange64)(RuntimeInt64 unit,
     bool handleError, char *ioMsg = nullptr, std::size_t ioMsgLength = 0,
     const char *sourceFile = nullptr, int sourceLine = 0);
 enum Iostat IODECL(CheckUnitNumberInRange128)(common::int128_t unit,
@@ -232,8 +238,8 @@ bool IODECL(SetDecimal)(Cookie, const char *, std::size_t);
 bool IODECL(SetDelim)(Cookie, const char *, std::size_t);
 // PAD=YES, NO
 bool IODECL(SetPad)(Cookie, const char *, std::size_t);
-bool IODECL(SetPos)(Cookie, std::int64_t);
-bool IODECL(SetRec)(Cookie, std::int64_t);
+bool IODECL(SetPos)(Cookie, RuntimeInt64);
+bool IODECL(SetRec)(Cookie, RuntimeInt64);
 // ROUND=UP, DOWN, ZERO, NEAREST, COMPATIBLE, PROCESSOR_DEFINED
 bool IODECL(SetRound)(Cookie, const char *, std::size_t);
 // SIGN=PLUS, SUPPRESS, PROCESSOR_DEFINED
@@ -261,9 +267,9 @@ bool IODECL(InputDescriptor)(Cookie, const Descriptor &);
 bool IODECL(OutputInteger8)(Cookie, std::int8_t);
 bool IODECL(OutputInteger16)(Cookie, std::int16_t);
 bool IODECL(OutputInteger32)(Cookie, std::int32_t);
-bool IODECL(OutputInteger64)(Cookie, std::int64_t);
+bool IODECL(OutputInteger64)(Cookie, RuntimeInt64);
 bool IODECL(OutputInteger128)(Cookie, common::int128_t);
-bool IODECL(InputInteger)(Cookie, std::int64_t &, int kind = 8);
+bool IODECL(InputInteger)(Cookie, RuntimeInt64 &, int kind = 8);
 bool IODECL(OutputReal32)(Cookie, float);
 bool IODECL(InputReal32)(Cookie, float &);
 bool IODECL(OutputReal64)(Cookie, double);
@@ -353,7 +359,7 @@ bool IODECL(InquireLogical)(Cookie, InquiryKeywordHash, bool &);
 bool IODECL(InquirePendingId)(Cookie, AsynchronousId, bool &);
 // NEXTREC, NUMBER, POS, RECL, SIZE
 bool IODECL(InquireInteger64)(
-    Cookie, InquiryKeywordHash, std::int64_t &, int kind = 8);
+    Cookie, InquiryKeywordHash, RuntimeInt64 &, int kind = 8);
 
 // This function must be called to end an I/O statement, and its
 // cookie value may not be used afterwards unless it is recycled
