@@ -12,8 +12,8 @@
 #ifndef FORTRAN_RUNTIME_TEMPORARY_STACK_H_
 #define FORTRAN_RUNTIME_TEMPORARY_STACK_H_
 
+#include "flang/Runtime/abi-types.h"
 #include "flang/Runtime/entry-names.h"
-#include <stdint.h>
 
 namespace Fortran::runtime {
 class Descriptor;
@@ -38,7 +38,7 @@ void RTNAME(PopValue)(void *opaquePtr, Descriptor &retValue);
 // Return the i'th element into retValue (which must be the right size). An
 // exact copy of this descriptor remains in this storage so this one should not
 // be deallocated
-void RTNAME(ValueAt)(void *opaquePtr, uint64_t i, Descriptor &retValue);
+void RTNAME(ValueAt)(void *opaquePtr, RuntimeUInt64 i, Descriptor &retValue);
 void RTNAME(DestroyValueStack)(void *opaquePtr);
 
 // Stores descriptors value in a dynamically resizable data structure identified
@@ -58,7 +58,8 @@ void RTNAME(PopDescriptor)(void *opaquePtr, Descriptor &retValue);
 // Return the i'th element into retValue (which must be the right size). An
 // exact copy of this descriptor remains in this storage so this one should not
 // be deallocated
-void RTNAME(DescriptorAt)(void *opaquePtr, uint64_t i, Descriptor &retValue);
+void RTNAME(DescriptorAt)(
+    void *opaquePtr, RuntimeUInt64 i, Descriptor &retValue);
 void RTNAME(DestroyDescriptorStack)(void *opaquePtr);
 
 } // extern "C"

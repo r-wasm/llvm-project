@@ -55,7 +55,7 @@ bool IODEF(OutputInteger32)(Cookie cookie, std::int32_t n) {
   return FormattedScalarIntegerOutput<4>(*cookie, n, "OutputInteger32");
 }
 
-bool IODEF(OutputInteger64)(Cookie cookie, RuntimeInt64 n) {
+bool IODEF(OutputInteger64)(Cookie cookie, std::int64_t n) {
   return FormattedScalarIntegerOutput<8>(*cookie, n, "OutputInteger64");
 }
 

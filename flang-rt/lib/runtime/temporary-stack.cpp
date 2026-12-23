@@ -29,7 +29,7 @@ constexpr size_t INITIAL_ALLOC = 8;
 /// To store C style data. Does not run constructors/destructors.
 /// Not using std::vector to avoid linking the runtime library to stdc++
 template <bool COPY_VALUES> class DescriptorStorage final {
-  using size_type = uint64_t; // see checkedMultiply()
+  using size_type = RuntimeUInt64; // see checkedMultiply()
 
   size_type capacity_{0};
   size_type size_{0};
@@ -201,7 +201,7 @@ void RTNAME(PopValue)(void *opaquePtr, Descriptor &value) {
   getValueStorage(opaquePtr)->pop(value);
 }
 
-void RTNAME(ValueAt)(void *opaquePtr, uint64_t i, Descriptor &value) {
+void RTNAME(ValueAt)(void *opaquePtr, RuntimeUInt64 i, Descriptor &value) {
   getValueStorage(opaquePtr)->at(i, value);
 }
 
@@ -221,7 +221,7 @@ void RTNAME(PopDescriptor)(void *opaquePtr, Descriptor &value) {
   getDescriptorStorage(opaquePtr)->pop(value);
 }
 
-void RTNAME(DescriptorAt)(void *opaquePtr, uint64_t i, Descriptor &value) {
+void RTNAME(DescriptorAt)(void *opaquePtr, RuntimeUInt64 i, Descriptor &value) {
   getValueStorage(opaquePtr)->at(i, value);
 }
 

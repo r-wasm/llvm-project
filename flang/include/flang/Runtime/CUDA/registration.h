@@ -9,9 +9,9 @@
 #ifndef FORTRAN_RUNTIME_CUDA_REGISTRATION_H_
 #define FORTRAN_RUNTIME_CUDA_REGISTRATION_H_
 
+#include "flang/Runtime/abi-types.h"
 #include "flang/Runtime/entry-names.h"
 #include <cstddef>
-#include <cstdint>
 
 namespace Fortran::runtime::cuda {
 
@@ -26,18 +26,18 @@ void RTDECL(CUFRegisterFunction)(
 
 /// Register a device variable.
 void RTDECL(CUFRegisterVariable)(
-    void **module, char *varSym, const char *varName, int64_t size);
+    void **module, char *varSym, const char *varName, RuntimeInt64 size);
 
 /// Register a module-scope variable as host-resident under -gpu=mem:unified,
 /// so that the device-side symbol of the same name is mapped to the host
 /// pointer at module-load time. Wraps __cudaRegisterHostVar. Kernel accesses
 /// to the variable then reach the host storage directly via HMM/ATS.
 void RTDECL(CUFRegisterExternalVariable)(
-    void **module, char *varSym, const char *varName, int64_t size);
+    void **module, char *varSym, const char *varName, RuntimeInt64 size);
 
 /// Register a managed variable.
 void RTDECL(CUFRegisterManagedVariable)(
-    void **module, void **varSym, char *varName, int64_t size);
+    void **module, void **varSym, char *varName, RuntimeInt64 size);
 
 /// Initialize a CUDA module after all variables have been registered.
 /// Triggers the runtime to populate managed variable pointers with
