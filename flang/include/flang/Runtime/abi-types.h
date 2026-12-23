@@ -17,7 +17,8 @@ namespace Fortran::runtime {
 // with an unambiguous 64-bit model in runtime entry-point declarations.
 using RuntimeInt64 = long long;
 using RuntimeUInt64 = unsigned long long;
-static_assert(sizeof(RuntimeInt64) == 8 && sizeof(RuntimeUInt64) == 8);
+static_assert(sizeof(RuntimeInt64) == 8 && sizeof(RuntimeUInt64) == 8,
+    "Runtime integer ABI types must be 64 bits");
 
 } // namespace Fortran::runtime
 
