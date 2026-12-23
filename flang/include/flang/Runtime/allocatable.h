@@ -12,6 +12,7 @@
 #define FORTRAN_RUNTIME_ALLOCATABLE_H_
 
 #include "flang/Runtime/descriptor-consts.h"
+#include "flang/Runtime/abi-types.h"
 #include "flang/Runtime/entry-names.h"
 #include "flang/Runtime/freestanding-tools.h"
 
@@ -97,12 +98,12 @@ int RTDECL(AllocatableCheckLengthParameter)(Descriptor &,
 // Performs all necessary coarray synchronization and validation actions.
 #ifdef RT_DEVICE_COMPILATION
 int RTDECL(AllocatableAllocate)(Descriptor &,
-    std::int64_t *asyncObject = nullptr, bool hasStat = false,
+    RuntimeInt64 *asyncObject = nullptr, bool hasStat = false,
     const Descriptor *errMsg = nullptr, const char *sourceFile = nullptr,
     int sourceLine = 0, MemcpyFct memcpyFct = &MemcpyWrapper);
 #else
 int RTDECL(AllocatableAllocate)(Descriptor &,
-    std::int64_t *asyncObject = nullptr, bool hasStat = false,
+    RuntimeInt64 *asyncObject = nullptr, bool hasStat = false,
     const Descriptor *errMsg = nullptr, const char *sourceFile = nullptr,
     int sourceLine = 0, MemcpyFct memcpyFct = &Fortran::runtime::memcpy);
 #endif

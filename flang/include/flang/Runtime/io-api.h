@@ -12,6 +12,7 @@
 #define FORTRAN_RUNTIME_IO_API_H_
 
 #include "flang/Common/uint128.h"
+#include "flang/Runtime/abi-types.h"
 #include "flang/Runtime/entry-names.h"
 #include "flang/Runtime/iostat-consts.h"
 #include "flang/Runtime/magic-numbers.h"
@@ -31,11 +32,6 @@ using Cookie = IoStatementState *;
 using ExternalUnit = int;
 using AsynchronousId = int;
 
-// The compiler models runtime signatures using host C++ types. On a 64-bit
-// host, std::int64_t may alias long, which the wasm32 ABI model treats as
-// 32-bit. These aliases keep fixed-width runtime arguments target-independent.
-using RuntimeInt64 = long long;
-using RuntimeUInt64 = unsigned long long;
 
 static constexpr ExternalUnit DefaultOutputUnit{FORTRAN_DEFAULT_OUTPUT_UNIT};
 static constexpr ExternalUnit DefaultInputUnit{FORTRAN_DEFAULT_INPUT_UNIT};

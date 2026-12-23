@@ -15,6 +15,7 @@
 #include "flang/Common/float128.h"
 #include "flang/Common/float80.h"
 #include "flang/Common/uint128.h"
+#include "flang/Runtime/abi-types.h"
 #include "flang/Runtime/complex.h"
 #include <cstdint>
 #if __cplusplus >= 202302
@@ -47,8 +48,16 @@ template <int KIND> struct CppTypeForHelper<TypeCategory::Integer, KIND> {
   using type = common::HostSignedIntType<8 * KIND>;
 };
 
+template <> struct CppTypeForHelper<TypeCategory::Integer, 8> {
+  using type = RuntimeInt64;
+};
+
 template <int KIND> struct CppTypeForHelper<TypeCategory::Unsigned, KIND> {
   using type = common::HostUnsignedIntType<8 * KIND>;
+};
+
+template <> struct CppTypeForHelper<TypeCategory::Unsigned, 8> {
+  using type = RuntimeUInt64;
 };
 
 #if HAS_FP16

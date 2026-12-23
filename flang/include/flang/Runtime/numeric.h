@@ -14,6 +14,7 @@
 
 #include "flang/Common/float128.h"
 #include "flang/Runtime/cpp-type.h"
+#include "flang/Runtime/abi-types.h"
 #include "flang/Runtime/entry-names.h"
 
 namespace Fortran::runtime {
@@ -344,30 +345,30 @@ CppTypeFor<TypeCategory::Real, 16> RTDECL(RRSpacing16)(
 
 // SET_EXPONENT's I= argument can be any INTEGER kind; upcast it to 64-bit
 CppTypeFor<TypeCategory::Real, 4> RTDECL(SetExponent4)(
-    CppTypeFor<TypeCategory::Real, 4>, std::int64_t);
+    CppTypeFor<TypeCategory::Real, 4>, RuntimeInt64);
 CppTypeFor<TypeCategory::Real, 8> RTDECL(SetExponent8)(
-    CppTypeFor<TypeCategory::Real, 8>, std::int64_t);
+    CppTypeFor<TypeCategory::Real, 8>, RuntimeInt64);
 #if HAS_FLOAT80
 CppTypeFor<TypeCategory::Real, 10> RTDECL(SetExponent10)(
-    CppTypeFor<TypeCategory::Real, 10>, std::int64_t);
+    CppTypeFor<TypeCategory::Real, 10>, RuntimeInt64);
 #endif
 #if HAS_LDBL128 || HAS_FLOAT128
 CppTypeFor<TypeCategory::Real, 16> RTDECL(SetExponent16)(
-    CppTypeFor<TypeCategory::Real, 16>, std::int64_t);
+    CppTypeFor<TypeCategory::Real, 16>, RuntimeInt64);
 #endif
 
 // SCALE
 CppTypeFor<TypeCategory::Real, 4> RTDECL(Scale4)(
-    CppTypeFor<TypeCategory::Real, 4>, std::int64_t);
+    CppTypeFor<TypeCategory::Real, 4>, RuntimeInt64);
 CppTypeFor<TypeCategory::Real, 8> RTDECL(Scale8)(
-    CppTypeFor<TypeCategory::Real, 8>, std::int64_t);
+    CppTypeFor<TypeCategory::Real, 8>, RuntimeInt64);
 #if HAS_FLOAT80
 CppTypeFor<TypeCategory::Real, 10> RTDECL(Scale10)(
-    CppTypeFor<TypeCategory::Real, 10>, std::int64_t);
+    CppTypeFor<TypeCategory::Real, 10>, RuntimeInt64);
 #endif
 #if HAS_LDBL128 || HAS_FLOAT128
 CppTypeFor<TypeCategory::Real, 16> RTDECL(Scale16)(
-    CppTypeFor<TypeCategory::Real, 16>, std::int64_t);
+    CppTypeFor<TypeCategory::Real, 16>, RuntimeInt64);
 #endif
 
 // SELECTED_CHAR_KIND

@@ -12,6 +12,7 @@
 #ifndef FORTRAN_RUNTIME_TIME_INTRINSIC_H_
 #define FORTRAN_RUNTIME_TIME_INTRINSIC_H_
 
+#include "flang/Runtime/abi-types.h"
 #include "flang/Runtime/entry-names.h"
 #include <cinttypes>
 #include <cstddef>
@@ -36,9 +37,9 @@ double RTNAME(Timef)();
 // The kind argument to SystemClockCount and SystemClockCountMax is the
 // kind of the integer actual arguments, which are required to be the same
 // when both appear.
-std::int64_t RTNAME(SystemClockCount)(int kind = 8);
-std::int64_t RTNAME(SystemClockCountRate)(int kind = 8);
-std::int64_t RTNAME(SystemClockCountMax)(int kind = 8);
+RuntimeInt64 RTNAME(SystemClockCount)(int kind = 8);
+RuntimeInt64 RTNAME(SystemClockCountRate)(int kind = 8);
+RuntimeInt64 RTNAME(SystemClockCountMax)(int kind = 8);
 
 // Interface for DATE_AND_TIME intrinsic.
 void RTNAME(DateAndTime)(char *date, std::size_t dateChars, char *time,

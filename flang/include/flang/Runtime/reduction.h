@@ -14,6 +14,7 @@
 #include "flang/Common/float128.h"
 #include "flang/Common/uint128.h"
 #include "flang/Runtime/cpp-type.h"
+#include "flang/Runtime/abi-types.h"
 #include "flang/Runtime/entry-names.h"
 #include <cstdint>
 
@@ -49,7 +50,7 @@ std::int16_t RTDECL(SumInteger2)(const Descriptor &, const char *source,
     int line, int dim = 0, const Descriptor *mask = nullptr);
 std::int32_t RTDECL(SumInteger4)(const Descriptor &, const char *source,
     int line, int dim = 0, const Descriptor *mask = nullptr);
-std::int64_t RTDECL(SumInteger8)(const Descriptor &, const char *source,
+RuntimeInt64 RTDECL(SumInteger8)(const Descriptor &, const char *source,
     int line, int dim = 0, const Descriptor *mask = nullptr);
 #ifdef __SIZEOF_INT128__
 common::int128_t RTDECL(SumInteger16)(const Descriptor &, const char *source,
@@ -61,7 +62,7 @@ std::uint16_t RTDECL(SumUnsigned2)(const Descriptor &, const char *source,
     int line, int dim = 0, const Descriptor *mask = nullptr);
 std::uint32_t RTDECL(SumUnsigned4)(const Descriptor &, const char *source,
     int line, int dim = 0, const Descriptor *mask = nullptr);
-std::uint64_t RTDECL(SumUnsigned8)(const Descriptor &, const char *source,
+RuntimeUInt64 RTDECL(SumUnsigned8)(const Descriptor &, const char *source,
     int line, int dim = 0, const Descriptor *mask = nullptr);
 #ifdef __SIZEOF_INT128__
 common::uint128_t RTDECL(SumUnsigned16)(const Descriptor &, const char *source,
@@ -121,7 +122,7 @@ std::int16_t RTDECL(ProductInteger2)(const Descriptor &, const char *source,
     int line, int dim = 0, const Descriptor *mask = nullptr);
 std::int32_t RTDECL(ProductInteger4)(const Descriptor &, const char *source,
     int line, int dim = 0, const Descriptor *mask = nullptr);
-std::int64_t RTDECL(ProductInteger8)(const Descriptor &, const char *source,
+RuntimeInt64 RTDECL(ProductInteger8)(const Descriptor &, const char *source,
     int line, int dim = 0, const Descriptor *mask = nullptr);
 #ifdef __SIZEOF_INT128__
 common::int128_t RTDECL(ProductInteger16)(const Descriptor &,
@@ -134,7 +135,7 @@ std::uint16_t RTDECL(ProductUnsigned2)(const Descriptor &, const char *source,
     int line, int dim = 0, const Descriptor *mask = nullptr);
 std::uint32_t RTDECL(ProductUnsigned4)(const Descriptor &, const char *source,
     int line, int dim = 0, const Descriptor *mask = nullptr);
-std::uint64_t RTDECL(ProductUnsigned8)(const Descriptor &, const char *source,
+RuntimeUInt64 RTDECL(ProductUnsigned8)(const Descriptor &, const char *source,
     int line, int dim = 0, const Descriptor *mask = nullptr);
 #ifdef __SIZEOF_INT128__
 common::uint128_t RTDECL(ProductUnsigned16)(const Descriptor &,
@@ -194,7 +195,7 @@ std::int16_t RTDECL(IAll2)(const Descriptor &, const char *source, int line,
     int dim = 0, const Descriptor *mask = nullptr);
 std::int32_t RTDECL(IAll4)(const Descriptor &, const char *source, int line,
     int dim = 0, const Descriptor *mask = nullptr);
-std::int64_t RTDECL(IAll8)(const Descriptor &, const char *source, int line,
+RuntimeInt64 RTDECL(IAll8)(const Descriptor &, const char *source, int line,
     int dim = 0, const Descriptor *mask = nullptr);
 #ifdef __SIZEOF_INT128__
 common::int128_t RTDECL(IAll16)(const Descriptor &, const char *source,
@@ -209,7 +210,7 @@ std::int16_t RTDECL(IAny2)(const Descriptor &, const char *source, int line,
     int dim = 0, const Descriptor *mask = nullptr);
 std::int32_t RTDECL(IAny4)(const Descriptor &, const char *source, int line,
     int dim = 0, const Descriptor *mask = nullptr);
-std::int64_t RTDECL(IAny8)(const Descriptor &, const char *source, int line,
+RuntimeInt64 RTDECL(IAny8)(const Descriptor &, const char *source, int line,
     int dim = 0, const Descriptor *mask = nullptr);
 #ifdef __SIZEOF_INT128__
 common::int128_t RTDECL(IAny16)(const Descriptor &, const char *source,
@@ -224,7 +225,7 @@ std::int16_t RTDECL(IParity2)(const Descriptor &, const char *source, int line,
     int dim = 0, const Descriptor *mask = nullptr);
 std::int32_t RTDECL(IParity4)(const Descriptor &, const char *source, int line,
     int dim = 0, const Descriptor *mask = nullptr);
-std::int64_t RTDECL(IParity8)(const Descriptor &, const char *source, int line,
+RuntimeInt64 RTDECL(IParity8)(const Descriptor &, const char *source, int line,
     int dim = 0, const Descriptor *mask = nullptr);
 #ifdef __SIZEOF_INT128__
 common::int128_t RTDECL(IParity16)(const Descriptor &, const char *source,
@@ -347,7 +348,7 @@ std::int16_t RTDECL(MaxvalInteger2)(const Descriptor &, const char *source,
     int line, int dim = 0, const Descriptor *mask = nullptr);
 std::int32_t RTDECL(MaxvalInteger4)(const Descriptor &, const char *source,
     int line, int dim = 0, const Descriptor *mask = nullptr);
-std::int64_t RTDECL(MaxvalInteger8)(const Descriptor &, const char *source,
+RuntimeInt64 RTDECL(MaxvalInteger8)(const Descriptor &, const char *source,
     int line, int dim = 0, const Descriptor *mask = nullptr);
 #ifdef __SIZEOF_INT128__
 common::int128_t RTDECL(MaxvalInteger16)(const Descriptor &, const char *source,
@@ -359,7 +360,7 @@ std::uint16_t RTDECL(MaxvalUnsigned2)(const Descriptor &, const char *source,
     int line, int dim = 0, const Descriptor *mask = nullptr);
 std::uint32_t RTDECL(MaxvalUnsigned4)(const Descriptor &, const char *source,
     int line, int dim = 0, const Descriptor *mask = nullptr);
-std::uint64_t RTDECL(MaxvalUnsigned8)(const Descriptor &, const char *source,
+RuntimeUInt64 RTDECL(MaxvalUnsigned8)(const Descriptor &, const char *source,
     int line, int dim = 0, const Descriptor *mask = nullptr);
 #ifdef __SIZEOF_INT128__
 common::uint128_t RTDECL(MaxvalUnsigned16)(const Descriptor &,
@@ -392,7 +393,7 @@ std::int16_t RTDECL(MinvalInteger2)(const Descriptor &, const char *source,
     int line, int dim = 0, const Descriptor *mask = nullptr);
 std::int32_t RTDECL(MinvalInteger4)(const Descriptor &, const char *source,
     int line, int dim = 0, const Descriptor *mask = nullptr);
-std::int64_t RTDECL(MinvalInteger8)(const Descriptor &, const char *source,
+RuntimeInt64 RTDECL(MinvalInteger8)(const Descriptor &, const char *source,
     int line, int dim = 0, const Descriptor *mask = nullptr);
 #ifdef __SIZEOF_INT128__
 common::int128_t RTDECL(MinvalInteger16)(const Descriptor &, const char *source,
@@ -404,7 +405,7 @@ std::uint16_t RTDECL(MinvalUnsigned2)(const Descriptor &, const char *source,
     int line, int dim = 0, const Descriptor *mask = nullptr);
 std::uint32_t RTDECL(MinvalUnsigned4)(const Descriptor &, const char *source,
     int line, int dim = 0, const Descriptor *mask = nullptr);
-std::uint64_t RTDECL(MinvalUnsigned8)(const Descriptor &, const char *source,
+RuntimeUInt64 RTDECL(MinvalUnsigned8)(const Descriptor &, const char *source,
     int line, int dim = 0, const Descriptor *mask = nullptr);
 #ifdef __SIZEOF_INT128__
 common::uint128_t RTDECL(MinvalUnsigned16)(const Descriptor &,
@@ -465,7 +466,7 @@ void RTDECL(AllDim)(Descriptor &result, const Descriptor &, int dim,
 bool RTDECL(Any)(const Descriptor &, const char *source, int line, int dim = 0);
 void RTDECL(AnyDim)(Descriptor &result, const Descriptor &, int dim,
     const char *source, int line);
-std::int64_t RTDECL(Count)(
+RuntimeInt64 RTDECL(Count)(
     const Descriptor &, const char *source, int line, int dim = 0);
 void RTDECL(CountDim)(Descriptor &result, const Descriptor &, int dim, int kind,
     const char *source, int line);
@@ -481,7 +482,7 @@ std::int16_t RTDECL(DotProductInteger2)(const Descriptor &, const Descriptor &,
     const char *source = nullptr, int line = 0);
 std::int32_t RTDECL(DotProductInteger4)(const Descriptor &, const Descriptor &,
     const char *source = nullptr, int line = 0);
-std::int64_t RTDECL(DotProductInteger8)(const Descriptor &, const Descriptor &,
+RuntimeInt64 RTDECL(DotProductInteger8)(const Descriptor &, const Descriptor &,
     const char *source = nullptr, int line = 0);
 #ifdef __SIZEOF_INT128__
 common::int128_t RTDECL(DotProductInteger16)(const Descriptor &,
@@ -493,7 +494,7 @@ std::uint16_t RTDECL(DotProductUnsigned2)(const Descriptor &,
     const Descriptor &, const char *source = nullptr, int line = 0);
 std::uint32_t RTDECL(DotProductUnsigned4)(const Descriptor &,
     const Descriptor &, const char *source = nullptr, int line = 0);
-std::uint64_t RTDECL(DotProductUnsigned8)(const Descriptor &,
+RuntimeUInt64 RTDECL(DotProductUnsigned8)(const Descriptor &,
     const Descriptor &, const char *source = nullptr, int line = 0);
 #ifdef __SIZEOF_INT128__
 common::uint128_t RTDECL(DotProductUnsigned16)(const Descriptor &,

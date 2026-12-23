@@ -11,6 +11,7 @@
 
 #ifndef FORTRAN_RUNTIME_CHARACTER_H_
 #define FORTRAN_RUNTIME_CHARACTER_H_
+#include "flang/Runtime/abi-types.h"
 #include "flang/Runtime/entry-names.h"
 #include <cstddef>
 #include <cstdint>
@@ -89,7 +90,7 @@ std::size_t RTDECL(LenTrim4)(const char32_t *, std::size_t);
 void RTDECL(LenTrim)(Descriptor &result, const Descriptor &, int kind,
     const char *sourceFile = nullptr, int sourceLine = 0);
 void RTDECL(Repeat)(Descriptor &result, const Descriptor &string,
-    std::int64_t ncopies, const char *sourceFile = nullptr, int sourceLine = 0);
+    RuntimeInt64 ncopies, const char *sourceFile = nullptr, int sourceLine = 0);
 void RTDECL(Trim)(Descriptor &result, const Descriptor &string,
     const char *sourceFile = nullptr, int sourceLine = 0);
 

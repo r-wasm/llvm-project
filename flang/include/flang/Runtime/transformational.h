@@ -19,6 +19,7 @@
 
 #include "flang/Common/float128.h"
 #include "flang/Runtime/cpp-type.h"
+#include "flang/Runtime/abi-types.h"
 #include "flang/Runtime/entry-names.h"
 #include <cinttypes>
 
@@ -133,13 +134,13 @@ void RTDECL(Cshift)(Descriptor &result, const Descriptor &source,
     const Descriptor &shift, int dim = 1, const char *sourceFile = nullptr,
     int line = 0);
 void RTDECL(CshiftVector)(Descriptor &result, const Descriptor &source,
-    std::int64_t shift, const char *sourceFile = nullptr, int line = 0);
+    RuntimeInt64 shift, const char *sourceFile = nullptr, int line = 0);
 
 void RTDECL(Eoshift)(Descriptor &result, const Descriptor &source,
     const Descriptor &shift, const Descriptor *boundary = nullptr, int dim = 1,
     const char *sourceFile = nullptr, int line = 0);
 void RTDECL(EoshiftVector)(Descriptor &result, const Descriptor &source,
-    std::int64_t shift, const Descriptor *boundary = nullptr,
+    RuntimeInt64 shift, const Descriptor *boundary = nullptr,
     const char *sourceFile = nullptr, int line = 0);
 
 void RTDECL(Pack)(Descriptor &result, const Descriptor &source,
@@ -168,7 +169,7 @@ void RTDECL(ShallowCopyDirect)(const Descriptor &result,
     const Descriptor &source, const char *sourceFile = nullptr, int line = 0);
 
 void RTDECL(Spread)(Descriptor &result, const Descriptor &source, int dim,
-    std::int64_t ncopies, const char *sourceFile = nullptr, int line = 0);
+    RuntimeInt64 ncopies, const char *sourceFile = nullptr, int line = 0);
 
 void RTDECL(Transpose)(Descriptor &result, const Descriptor &matrix,
     const char *sourceFile = nullptr, int line = 0);

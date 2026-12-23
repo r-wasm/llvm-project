@@ -11,6 +11,7 @@
 
 #include "common.h"
 #include "flang/Runtime/descriptor-consts.h"
+#include "flang/Runtime/abi-types.h"
 #include "flang/Runtime/entry-names.h"
 
 #include "cuda_runtime.h"
@@ -25,16 +26,16 @@ void RTDECL(CUFRegisterAllocator)();
 
 void CUFResetStream(cudaStream_t stream);
 
-void *CUFAllocPinned(std::size_t, std::size_t, std::int64_t *);
+void *CUFAllocPinned(std::size_t, std::size_t, RuntimeInt64 *);
 void CUFFreePinned(void *);
 
-void *CUFAllocDevice(std::size_t, std::size_t, std::int64_t *);
+void *CUFAllocDevice(std::size_t, std::size_t, RuntimeInt64 *);
 void CUFFreeDevice(void *);
 
-void *CUFAllocManaged(std::size_t, std::size_t, std::int64_t *);
+void *CUFAllocManaged(std::size_t, std::size_t, RuntimeInt64 *);
 void CUFFreeManaged(void *);
 
-void *CUFAllocUnified(std::size_t, std::size_t, std::int64_t *);
+void *CUFAllocUnified(std::size_t, std::size_t, RuntimeInt64 *);
 void CUFFreeUnified(void *);
 
 } // namespace Fortran::runtime::cuda

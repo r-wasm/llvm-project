@@ -9,6 +9,7 @@
 #ifndef FORTRAN_RUNTIME_RAGGED_H_
 #define FORTRAN_RUNTIME_RAGGED_H_
 
+#include "flang/Runtime/abi-types.h"
 #include "flang/Runtime/entry-names.h"
 #include <cstdint>
 
@@ -24,9 +25,9 @@ namespace Fortran::runtime {
 // By default, a header is set to zero, which is its unused state.
 // The layout of a ragged buffer header is mirrored in the compiler.
 struct RaggedArrayHeader {
-  std::uint64_t flags;
+  RuntimeUInt64 flags;
   void *bufferPointer;
-  std::int64_t *extentPointer;
+  RuntimeInt64 *extentPointer;
 };
 
 extern "C" {
@@ -49,7 +50,7 @@ extern "C" {
 // of non-negative extents. elementSize is the size of a data element in the
 // rectangular space defined by the extentVector.
 void *RTDECL(RaggedArrayAllocate)(void *header, bool isHeader,
-    std::int64_t rank, std::int64_t elementSize, std::int64_t *extentVector);
+    RuntimeInt64 rank, RuntimeInt64 elementSize, RuntimeInt64 *extentVector);
 
 // Runtime helper for deallocation of ragged array buffers. The root header of
 // the ragged array structure is passed to deallocate the entire ragged array.

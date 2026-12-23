@@ -12,6 +12,7 @@
 #ifndef FORTRAN_RUNTIME_INQUIRY_H_
 #define FORTRAN_RUNTIME_INQUIRY_H_
 
+#include "flang/Runtime/abi-types.h"
 #include "flang/Runtime/entry-names.h"
 #include <cinttypes>
 
@@ -21,7 +22,7 @@ class Descriptor;
 
 extern "C" {
 
-std::int64_t RTDECL(LboundDim)(const Descriptor &array, int dim,
+RuntimeInt64 RTDECL(LboundDim)(const Descriptor &array, int dim,
     const char *sourceFile = nullptr, int line = 0);
 
 void RTDECL(Lbound)(void *result, const Descriptor &array, int kind,
@@ -29,10 +30,10 @@ void RTDECL(Lbound)(void *result, const Descriptor &array, int kind,
 
 void RTDECL(Shape)(void *result, const Descriptor &array, int kind,
     const char *sourceFile = nullptr, int line = 0);
-std::int64_t RTDECL(Size)(
+RuntimeInt64 RTDECL(Size)(
     const Descriptor &array, const char *sourceFile = nullptr, int line = 0);
 
-std::int64_t RTDECL(SizeDim)(const Descriptor &array, int dim,
+RuntimeInt64 RTDECL(SizeDim)(const Descriptor &array, int dim,
     const char *sourceFile = nullptr, int line = 0);
 
 void RTDECL(Ubound)(void *result, const Descriptor &array, int kind,
